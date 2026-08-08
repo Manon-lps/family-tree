@@ -374,7 +374,7 @@
     "gender": "male"
   },
   {
-    "id": "p31",
+    "id": "p33",
     "firstname": "Steeve",
     "lastname": "Ryckebusch",
     "othernames": [],
@@ -396,7 +396,32 @@
     "parents": ["p15","p27"],
     "spouses": [],
     "gender": "male"
+  },
+  {
+    "id": "p34",
+    "firstname": "Lucas",
+    "lastname": "Goujon",
+    "othernames": [],
+    "birthYear": "2005",
+    "deathYear": "",
+    "notes": "",
+    "parents": ["p20","p21"],
+    "spouses": [],
+    "gender": "male"
+  },
+  {
+    "id": "p35",
+    "firstname": "Thomas",
+    "lastname": "Goujon",
+    "othernames": [],
+    "birthYear": "1993",
+    "deathYear": "",
+    "notes": "",
+    "parents": ["p20","p21"],
+    "spouses": [],
+    "gender": "male"
   }
+  
 
 
 

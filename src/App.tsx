@@ -1,4 +1,4 @@
-import { useRef, useState } from 'react';
+import { useState } from 'react';
 import FamilyTreeView from './components/FamilyTreeView';
 import SearchBar from './components/SearchBar';
 import PersonDetail from './components/PersonDetail';
@@ -9,33 +9,20 @@ import './App.css';
 function App() {
   const { people, byId, issues } = useFamilyData();
 
-  // null = global view (every blood line shown as its own block).
-  const [focusId, setFocusId] = useState<string | null>(null);
-  const [selectedId, setSelectedId] = useState<string | null>(null);
-  const previousFocusIdRef = useRef<string | null>(null);
+  const [rootId, setRootId] = useState<string | null>(people[0]?.id ?? null);
+  const [showDetail, setShowDetail] = useState(true);
 
-  const selectedPerson = selectedId ? (byId.get(selectedId) ?? null) : null;
+  const rootPerson = showDetail && rootId ? (byId.get(rootId) ?? null) : null;
 
-  // Clicking a card just opens its detail panel, keeping the current view.
-  function handleSelect(id: string) {
-    setSelectedId(id);
-  }
-
-  // Search results and links inside the detail panel jump across the tree,
-  // so the view recenters on the newly selected person.
+  // Clicking any card — in the tree, in search results, or in the detail
+  // panel's relative lists — recenters the tree on that person and brings
+  // the detail panel back if it had been closed.
   function handleNavigate(id: string) {
-    previousFocusIdRef.current = focusId;
-    setSelectedId(id);
-    setFocusId(id);
+    setRootId(id);
+    setShowDetail(true);
   }
 
-  function handleResetView() {
-    previousFocusIdRef.current = focusId;
-    setFocusId(null);
-    setSelectedId(null);
-  }
-
-  if (people.length === 0) {
+  if (people.length === 0 || !rootId) {
     return (
       <div className="app-empty">
         <p>Aucune personne trouvée dans <code>src/data/family.json</code>.</p>
@@ -46,17 +33,7 @@ function App() {
   return (
     <div className="app">
       <header className="app__header">
-        <div className="app__header-left">
-          <h1>Arbre généalogique</h1>
-          <button
-            type="button"
-            className="app__reset-btn"
-            onClick={handleResetView}
-            disabled={focusId === null}
-          >
-            Vue globale
-          </button>
-        </div>
+        <h1>Arbre généalogique</h1>
         <SearchBar people={people} onSelect={handleNavigate} />
       </header>
 
@@ -67,23 +44,17 @@ function App() {
       )}
 
       <main className="app__tree">
-        <TreeErrorBoundary key={focusId ?? '__global__'} onReset={() => setFocusId(previousFocusIdRef.current)}>
-          <FamilyTreeView
-            people={people}
-            byId={byId}
-            focusId={focusId}
-            selectedId={selectedId}
-            onSelect={handleSelect}
-          />
+        <TreeErrorBoundary key={rootId} onReset={() => setRootId(people[0]?.id ?? null)}>
+          <FamilyTreeView people={people} byId={byId} rootId={rootId} onSelect={handleNavigate} />
         </TreeErrorBoundary>
       </main>
 
       <PersonDetail
-        person={selectedPerson}
+        person={rootPerson}
         people={people}
         byId={byId}
         onSelect={handleNavigate}
-        onClose={() => setSelectedId(null)}
+        onClose={() => setShowDetail(false)}
       />
     </div>
   );

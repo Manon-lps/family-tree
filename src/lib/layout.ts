@@ -1,9 +1,12 @@
 export const CARD_WIDTH = 220;
 export const CARD_HEIGHT = 104;
 
-// dagre layout tuning — values chosen to roughly match the previous visual
-// spacing, adjust to taste.
-export const UNION_NODE_SIZE = 2;
-export const NODE_SEP = 32;
-export const RANK_SEP = 24;
-export const MARGIN = 40;
+// relatives-tree lays nodes out on a grid where each cell is exactly
+// `width`×`height` (the props given to ReactFamilyTree) — if that equals the
+// card's own size, adjacent cards touch edge-to-edge and connector lines
+// (drawn in the space between cells) have nowhere to show. Cells are made
+// bigger than the card and the card is centered inside, leaving GRID_GAP of
+// breathing room — and room for the connector lines — on every side.
+export const GRID_GAP = 28;
+export const CELL_WIDTH = CARD_WIDTH + GRID_GAP;
+export const CELL_HEIGHT = CARD_HEIGHT + GRID_GAP;

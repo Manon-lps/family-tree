@@ -1,31 +1,27 @@
 import { useEffect, useMemo, useRef } from 'react';
 import { TransformWrapper, TransformComponent, type ReactZoomPanPinchRef } from 'react-zoom-pan-pinch';
+import ReactFamilyTree from 'react-family-tree';
+import type { ExtNode } from 'relatives-tree/lib/types';
 import FamilyNode from './FamilyNode';
-import ConnectionLines from './ConnectionLines';
-import { layoutFamilyTree } from '../lib/layoutFamilyTree';
+import { toTreeNodes } from '../lib/relativesTree';
+import { CELL_HEIGHT, CELL_WIDTH } from '../lib/layout';
 import type { Person } from '../types/family';
 import './FamilyTreeView.css';
 
 interface Props {
   people: Person[];
   byId: Map<string, Person>;
-  // Which card to pan/zoom the viewport to; null means "fit the whole tree".
-  focusId: string | null;
-  selectedId: string | null;
+  rootId: string;
   onSelect: (id: string) => void;
 }
 
-export default function FamilyTreeView({ people, byId, focusId, selectedId, onSelect }: Props) {
-  const layout = useMemo(() => layoutFamilyTree(people), [people]);
+export default function FamilyTreeView({ people, byId, rootId, onSelect }: Props) {
+  const nodes = useMemo(() => toTreeNodes(people), [people]);
   const transformRef = useRef<ReactZoomPanPinchRef | null>(null);
 
   useEffect(() => {
-    if (focusId) {
-      transformRef.current?.zoomToElement(focusId, undefined, 400);
-    } else {
-      transformRef.current?.centerView(undefined, 400);
-    }
-  }, [focusId, layout]);
+    transformRef.current?.centerView(undefined, 300);
+  }, [rootId]);
 
   return (
     <TransformWrapper
@@ -38,25 +34,20 @@ export default function FamilyTreeView({ people, byId, focusId, selectedId, onSe
       doubleClick={{ disabled: true }}
     >
       <TransformComponent wrapperClass="tree-viewport" contentClass="tree-content">
-        <div className="tree-canvas" style={{ width: layout.canvasWidth, height: layout.canvasHeight }}>
-          <ConnectionLines connectors={layout.connectors} width={layout.canvasWidth} height={layout.canvasHeight} />
-          {layout.personNodes.map((pos) => {
-            const person = byId.get(pos.id);
+        <ReactFamilyTree
+          nodes={nodes}
+          rootId={rootId}
+          width={CELL_WIDTH}
+          height={CELL_HEIGHT}
+          className="tree-canvas"
+          renderNode={(node: ExtNode) => {
+            const person = byId.get(node.id);
             if (!person) return null;
             return (
-              <FamilyNode
-                key={pos.id}
-                id={pos.id}
-                x={pos.x}
-                y={pos.y}
-                person={person}
-                isSelected={pos.id === selectedId}
-                isFocused={pos.id === focusId}
-                onSelect={onSelect}
-              />
+              <FamilyNode key={node.id} node={node} person={person} isRoot={node.id === rootId} onSelect={onSelect} />
             );
-          })}
-        </div>
+          }}
+        />
       </TransformComponent>
     </TransformWrapper>
   );

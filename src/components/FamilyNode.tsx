@@ -1,15 +1,13 @@
 import { motion } from 'framer-motion';
+import type { ExtNode } from 'relatives-tree/lib/types';
 import type { Person } from '../types/family';
-import { CARD_HEIGHT, CARD_WIDTH } from '../lib/layout';
+import { CARD_HEIGHT, CARD_WIDTH, CELL_HEIGHT, CELL_WIDTH, GRID_GAP } from '../lib/layout';
 import './FamilyNode.css';
 
 interface Props {
-  id: string;
-  x: number;
-  y: number;
+  node: ExtNode;
   person: Person;
-  isSelected: boolean;
-  isFocused: boolean;
+  isRoot: boolean;
   onSelect: (id: string) => void;
 }
 
@@ -29,17 +27,23 @@ function lifespan(person: Person): string {
   return '';
 }
 
-export default function FamilyNode({ id, x, y, person, isSelected, isFocused, onSelect }: Props) {
+export default function FamilyNode({ node, person, isRoot, onSelect }: Props) {
+  // relatives-tree positions nodes on a half-cell grid (top/left are in
+  // units of CELL_WIDTH/2, CELL_HEIGHT/2), see its own renderNode example.
+  // The card is smaller than the cell, so it's centered within it.
+  const x = node.left * (CELL_WIDTH / 2) + GRID_GAP / 2;
+  const y = node.top * (CELL_HEIGHT / 2) + GRID_GAP / 2;
+
   return (
     <motion.button
-      id={id}
+      id={person.id}
       type="button"
-      className={`family-node${isSelected ? ' family-node--selected' : ''}${isFocused ? ' family-node--root' : ''}`}
+      className={`family-node${isRoot ? ' family-node--root' : ''}`}
       style={{
         width: CARD_WIDTH,
         height: CARD_HEIGHT,
-        left: x,
-        top: y,
+        x,
+        y,
       }}
       onClick={() => onSelect(person.id)}
       initial={{ opacity: 0, scale: 0.85 }}

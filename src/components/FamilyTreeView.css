@@ -16,3 +16,9 @@
 .tree-canvas {
   position: relative;
 }
+
+/* react-family-tree renders each connector as a plain <i> with an inline
+   background color — no prop to restyle it, so override by position. */
+.tree-canvas > i {
+  background: var(--color-line) !important;
+}

@@ -1,5 +1,7 @@
 .family-node {
   position: absolute;
+  left: 0;
+  top: 0;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -19,14 +21,10 @@
   box-shadow: 0 4px 10px rgba(20, 20, 30, 0.12);
 }
 
-.family-node--selected {
+.family-node--root {
+  border-width: 2px;
   border-color: var(--color-accent);
   box-shadow: 0 0 0 3px var(--color-accent-soft);
-}
-
-.family-node--root {
-  border-style: solid;
-  border-width: 2px;
 }
 
 .family-node__avatar {

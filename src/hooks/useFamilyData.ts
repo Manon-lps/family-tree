@@ -6,6 +6,17 @@ function validate(people: Person[]): ValidationIssue[] {
   const ids = new Set(people.map((p) => p.id));
   const issues: ValidationIssue[] = [];
 
+  const seenIds = new Set<string>();
+  for (const person of people) {
+    if (seenIds.has(person.id)) {
+      issues.push({
+        personId: person.id,
+        message: `L'id "${person.id}" est utilisé par plusieurs personnes ("${person.firstname} ${person.lastname}" entre autres) — elles vont se superposer dans l'arbre.`,
+      });
+    }
+    seenIds.add(person.id);
+  }
+
   for (const person of people) {
     for (const parentId of person.parents) {
       if (!ids.has(parentId)) {

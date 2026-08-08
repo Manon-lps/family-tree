@@ -28,7 +28,7 @@ function RelatedList({
         {people.map((p) => (
           <li key={p.id}>
             <button type="button" onClick={() => onSelect(p.id)}>
-              {p.firstname} {p.othernames} {p.lastname}
+              {p.firstname} {p.othernames.join(' ')} {p.lastname}
               {p.birthYear ? ` (${p.birthYear})` : ''}
             </button>
           </li>
