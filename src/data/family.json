@@ -1,0 +1,63 @@
+[
+  {
+    "id": "p1",
+    "name": "Alexandrina Filipe",
+    "birthYear": "inconnue",
+    "deathYear": "inconnue",
+    "notes": "",
+    "parents": [],
+    "spouses": ["p2"],
+    "gender": "female"
+  },
+  {
+    "id": "p2",
+    "name": "Joaquim Dominges Monteiro",
+    "birthYear": "inconnue",
+    "deathYear": "inconnue",
+    "notes": "",
+    "parents": [],
+    "spouses": ["p1"],
+    "gender": "male"
+  },
+  {
+    "id": "p3",
+    "name": "Maria de Conceição Santinho",
+    "birthYear": "inconnue",
+    "deathYear": "inconnue",
+    "notes": "",
+    "parents": [],
+    "spouses": ["p4"],
+    "gender": "female"
+  },
+  {
+    "id": "p4",
+    "name": "Eduardo Moreira",
+    "birthYear": "inconnue",
+    "deathYear": "inconnue",
+    "notes": "",
+    "parents": [],
+    "spouses": ["p3"],
+    "gender": "male"
+  },
+  {
+    "id": "p5",
+    "name": "Amélia Dominges",
+    "birthYear": "1914",
+    "deathYear": "inconnue",
+    "notes": "",
+    "parents": ["p1", "p2"],
+    "spouses": ["p6"],
+    "gender": "female"
+  },
+  {
+    "id": "p6",
+    "name": "Joaquim Moreira",
+    "birthYear": "1909",
+    "deathYear": "inconnue",
+    "notes": "",
+    "parents": ["p3","p4"],
+    "spouses": ["p5"],
+    "gender": "male"
+  }
+  
+]

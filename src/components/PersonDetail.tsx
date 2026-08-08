@@ -1,0 +1,98 @@
+import { AnimatePresence, motion } from 'framer-motion';
+import type { Person } from '../types/family';
+import './PersonDetail.css';
+
+interface Props {
+  person: Person | null;
+  people: Person[];
+  byId: Map<string, Person>;
+  onSelect: (id: string) => void;
+  onClose: () => void;
+}
+
+function RelatedList({
+  title,
+  people,
+  onSelect,
+}: {
+  title: string;
+  people: Person[];
+  onSelect: (id: string) => void;
+}) {
+  if (people.length === 0) return null;
+  return (
+    <div className="person-detail__section">
+      <h3>{title}</h3>
+      <ul>
+        {people.map((p) => (
+          <li key={p.id}>
+            <button type="button" onClick={() => onSelect(p.id)}>
+              {p.name}
+              {p.birthYear ? ` (${p.birthYear})` : ''}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
+
+export default function PersonDetail({ person, people, byId, onSelect, onClose }: Props) {
+  const parents = person ? person.parents.map((id) => byId.get(id)).filter((p): p is Person => !!p) : [];
+  const spouses = person ? person.spouses.map((id) => byId.get(id)).filter((p): p is Person => !!p) : [];
+  const children = person ? people.filter((p) => p.parents.includes(person.id)) : [];
+  const siblings = person
+    ? people.filter(
+        (p) => p.id !== person.id && p.parents.length > 0 && p.parents.some((id) => person.parents.includes(id)),
+      )
+    : [];
+
+  return (
+    <AnimatePresence>
+      {person && (
+        <motion.aside
+          className="person-detail"
+          initial={{ x: '100%' }}
+          animate={{ x: 0 }}
+          exit={{ x: '100%' }}
+          transition={{ type: 'spring', stiffness: 320, damping: 32 }}
+        >
+          <button type="button" className="person-detail__close" onClick={onClose} aria-label="Fermer">
+            ×
+          </button>
+
+          <div className="person-detail__header">
+            <span className="person-detail__avatar">
+              {person.photo ? (
+                <img src={person.photo} alt="" />
+              ) : (
+                <span>
+                  {person.name
+                    .split(/\s+/)
+                    .slice(0, 2)
+                    .map((w) => w[0]?.toUpperCase())
+                    .join('')}
+                </span>
+              )}
+            </span>
+            <div>
+              <h2>{person.name}</h2>
+              {(person.birthYear || person.deathYear) && (
+                <p className="person-detail__years">
+                  {person.birthYear || '?'} – {person.deathYear || 'présent'}
+                </p>
+              )}
+            </div>
+          </div>
+
+          {person.notes && <p className="person-detail__notes">{person.notes}</p>}
+
+          <RelatedList title="Parents" people={parents} onSelect={onSelect} />
+          <RelatedList title="Conjoint·e·s" people={spouses} onSelect={onSelect} />
+          <RelatedList title="Enfants" people={children} onSelect={onSelect} />
+          <RelatedList title="Frères et sœurs" people={siblings} onSelect={onSelect} />
+        </motion.aside>
+      )}
+    </AnimatePresence>
+  );
+}

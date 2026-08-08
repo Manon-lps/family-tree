@@ -1,0 +1,18 @@
+/* react-zoom-pan-pinch injects its own stylesheet at runtime that sets
+   width/height: fit-content on the wrapper — it loads after this file and
+   wins the cascade at equal specificity, so !important is needed here to
+   make the viewport actually fill its container (required for centerOnInit
+   to have room to center the tree). */
+.tree-viewport {
+  width: 100% !important;
+  height: 100% !important;
+  touch-action: none;
+}
+
+.tree-content {
+  display: block;
+}
+
+.tree-canvas {
+  position: relative;
+}
