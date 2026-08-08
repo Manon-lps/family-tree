@@ -53,7 +53,7 @@
     "lastname": "Dominges",
     "othernames": [],
     "birthYear": "1914",
-    "deathYear": "?",
+    "deathYear": "2001",
     "notes": "",
     "parents": ["p1", "p2"],
     "spouses": ["p6"],
@@ -65,7 +65,7 @@
     "lastname": "Moreira",
     "othernames": [],
     "birthYear": "1909",
-    "deathYear": "?",
+    "deathYear": "2003",
     "notes": "",
     "parents": ["p3","p4"],
     "spouses": ["p5"],
@@ -101,7 +101,7 @@
     "lastname": "Lopes",
     "othernames": [],
     "birthYear": "1901",
-    "deathYear": "?",
+    "deathYear": "1957",
     "notes": "",
     "parents": ["p11"],
     "spouses": ["p10"],
@@ -113,7 +113,7 @@
     "lastname": "Martins",
     "othernames": ["José", "Lopes"],
     "birthYear": "1908",
-    "deathYear": "?",
+    "deathYear": "1995",
     "notes": "",
     "parents": ["p12","p13"],
     "spouses": ["p9"],
@@ -420,7 +420,56 @@
     "parents": ["p20","p21"],
     "spouses": [],
     "gender": "male"
+  },
+  {
+    "id": "p36",
+    "firstname": "Didier",
+    "lastname": "Rozé",
+    "othernames": [],
+    "birthYear": "",
+    "deathYear": "",
+    "notes": "",
+    "parents": [],
+    "spouses": [],
+    "gender": "male"
+  },
+  {
+    "id": "p37",
+    "firstname": "Native",
+    "lastname": "Rozé",
+    "othernames": [],
+    "birthYear": "1999",
+    "deathYear": "",
+    "notes": "",
+    "parents": ["p22","p36"],
+    "spouses": [],
+    "gender": "female"
+  },
+  {
+    "id": "p38",
+    "firstname": "Tommi",
+    "lastname": "Rozé",
+    "othernames": [],
+    "birthYear": "2003",
+    "deathYear": "",
+    "notes": "",
+    "parents": ["p22","p36"],
+    "spouses": [],
+    "gender": "male"
+  },
+  {
+    "id": "p39",
+    "firstname": "Thinaël",
+    "lastname": "Rozé",
+    "othernames": [],
+    "birthYear": "2005",
+    "deathYear": "",
+    "notes": "",
+    "parents": ["p22","p36"],
+    "spouses": [],
+    "gender": "male"
   }
+  
   
 
 
