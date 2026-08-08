@@ -2,7 +2,9 @@ export type Gender = 'male' | 'female';
 
 export interface Person {
   id: string;
-  name: string;
+  firstname: string;
+  lastname: string;
+  othernames: string[];
   birthYear?: string;
   deathYear?: string;
   notes?: string;

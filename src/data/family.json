@@ -1,7 +1,9 @@
 [
   {
     "id": "p1",
-    "name": "Alexandrina Filipe",
+    "firstname": "Alexandrina",
+    "lastname": "Filipe",
+    "othernames": [],
     "birthYear": "?",
     "deathYear": "?",
     "notes": "",
@@ -11,7 +13,9 @@
   },
   {
     "id": "p2",
-    "name": "Joaquim Dominges Monteiro",
+    "firstname": "Joaquim",
+    "lastname": "Monteiro",
+    "othernames": ["Dominges"],
     "birthYear": "?",
     "deathYear": "?",
     "notes": "",
@@ -21,7 +25,9 @@
   },
   {
     "id": "p3",
-    "name": "Maria de Conceição Santinho",
+    "firstname": "Maria",
+    "lastname": "Santinho",
+    "othernames": ["de Conceição"],
     "birthYear": "?",
     "deathYear": "?",
     "notes": "",
@@ -31,7 +37,9 @@
   },
   {
     "id": "p4",
-    "name": "Eduardo Moreira",
+    "firstname": "Eduardo",
+    "lastname": "Moreira",
+    "othernames": [],
     "birthYear": "?",
     "deathYear": "?",
     "notes": "",
@@ -41,7 +49,9 @@
   },
   {
     "id": "p5",
-    "name": "Amélia Dominges",
+    "firstname": "Amélia",
+    "lastname": "Dominges",
+    "othernames": [],
     "birthYear": "1914",
     "deathYear": "?",
     "notes": "",
@@ -51,7 +61,9 @@
   },
   {
     "id": "p6",
-    "name": "Joaquim Moreira",
+    "firstname": "Joaquim",
+    "lastname": "Moreira",
+    "othernames": [],
     "birthYear": "1909",
     "deathYear": "?",
     "notes": "",
@@ -61,7 +73,9 @@
   },
   {
     "id": "p7",
-    "name": "Maria Esperança Domingues Moreira Lopes",
+    "firstname": "Maria",
+    "lastname":"Lopes",
+    "othernames": ["Esperança", "Domingues", "Moreira"],
     "birthYear": "1946",
     "deathYear": "",
     "notes": "",
@@ -71,7 +85,9 @@
   },
   {
     "id": "p8",
-    "name": "Antonio Martins Lopes",
+    "firstname": "Antonio",
+    "lastname": "Lopes",
+    "othernames": ["Martins"],
     "birthYear": "1938",
     "deathYear": "2017",
     "notes": "",
@@ -81,7 +97,9 @@
   },
   {
     "id": "p9",
-    "name": "Manuel Lopes",
+    "firstname": "Manuel",
+    "lastname": "Lopes",
+    "othernames": [],
     "birthYear": "1901",
     "deathYear": "?",
     "notes": "",
@@ -91,7 +109,9 @@
   },
   {
     "id": "p10",
-    "name": "Maria José Lopes Martins",
+    "firstname": "Maria",
+    "lastname": "Martins",
+    "othernames": ["José", "Lopes"],
     "birthYear": "1908",
     "deathYear": "?",
     "notes": "",
@@ -101,7 +121,9 @@
   },
   {
     "id": "p11",
-    "name": "Maria da Piedad",
+    "firstname": "Maria",
+    "lastname": "da Piedad",
+    "othernames": [],
     "birthYear": "?",
     "deathYear": "?",
     "notes": "",
@@ -111,7 +133,9 @@
   },
   {
     "id": "p12",
-    "name": "Eugenia de Jesus",
+    "firstname": "Eugenia",
+    "lastname": "de Jesus",
+    "othernames": [],
     "birthYear": "?",
     "deathYear": "?",
     "notes": "",
@@ -121,7 +145,9 @@
   },
   {
     "id": "p13",
-    "name": "Manuel Lopes Martins",
+    "firstname": "Manuel",
+    "lastname": "Martins",
+    "othernames": ["Lopes"],
     "birthYear": "?",
     "deathYear": "?",
     "notes": "",
@@ -131,7 +157,9 @@
   },
   {
     "id": "p14",
-    "name": "Anibal Lopes",
+    "firstname": "Anibal",
+    "lastname": "Lopes",
+    "othernames": [],
     "birthYear": "1970",
     "deathYear": "",
     "notes": "",
@@ -141,7 +169,9 @@
   },
   {
     "id": "p15",
-    "name": "Jocelyne Van Caemerbeke",
+    "firstname": "Jocelyne",
+    "lastname": "Van Caemerbeke",
+    "othernames": [],
     "birthYear": "1957",
     "deathYear": "",
     "notes": "",
@@ -151,7 +181,9 @@
   },
   {
     "id": "p16",
-    "name": "Manon Lopes",
+    "firstname": "Manon",
+    "lastname": "Lopes",
+    "othernames": [],
     "birthYear": "1999",
     "deathYear": "",
     "notes": "",
@@ -161,7 +193,9 @@
   },
   {
     "id": "p17",
-    "name": "Marcelle Van Caemerbeke",
+    "firstname": "Marcelle",
+    "lastname": "Van Caemerbeke",
+    "othernames": [],
     "birthYear": "1931",
     "deathYear": "2023",
     "notes": "",
@@ -171,7 +205,9 @@
   },
   {
     "id": "p18",
-    "name": "Jean Van Caemerbeke",
+    "firstname": "Jean",
+    "lastname": "Van Caemerbeke",
+    "othernames": [],
     "birthYear": "?",
     "deathYear": "?",
     "notes": "",
@@ -181,7 +217,9 @@
   },
   {
     "id": "p19",
-    "name": "Pauline Goujon",
+    "firstname": "Pauline",
+    "lastname": "Goujon",
+    "othernames": [],
     "birthYear": "1996",
     "deathYear": "",
     "notes": "",
@@ -191,7 +229,9 @@
   },
   {
     "id": "p20",
-    "name": "Véronique Goujon",
+    "firstname": "Véronique",
+    "lastname": "Goujon",
+    "othernames": [],
     "birthYear": "1968",
     "deathYear": "2022",
     "notes": "",
@@ -201,7 +241,9 @@
   },
   {
     "id": "p21",
-    "name": "Fabien Goujon",
+    "firstname": "Fabien",
+    "lastname": "Goujon",
+    "othernames": [],
     "birthYear": "1963",
     "deathYear": "",
     "notes": "",
@@ -211,7 +253,9 @@
   },
   {
     "id": "p22",
-    "name": "Laura Lopes",
+    "firstname": "Laura",
+    "lastname": "Lopes",
+    "othernames": [],
     "birthYear": "1978",
     "deathYear": "",
     "notes": "",
@@ -221,7 +265,9 @@
   },
   {
     "id": "p23",
-    "name": "Joaquim Lopes",
+    "firstname": "Joaquim",
+    "lastname": "Lopes",
+    "othernames": [],
     "birthYear": "1967",
     "deathYear": "",
     "notes": "",
@@ -231,7 +277,9 @@
   },
   {
     "id": "p24",
-    "name": "Philippe Lopes",
+    "firstname": "Philippe",
+    "lastname": "Lopes",
+    "othernames": [],
     "birthYear": "1971",
     "deathYear": "",
     "notes": "",
@@ -241,7 +289,9 @@
   },
   {
     "id": "p25",
-    "name": "Charles Lopes",
+    "firstname": "Charles",
+    "lastname": "Lopes",
+    "othernames": [],
     "birthYear": "1972",
     "deathYear": "",
     "notes": "",
@@ -251,7 +301,9 @@
   },
   {
     "id": "p26",
-    "name": "Jean-Paul Lopes",
+    "firstname": "Jean-Paul",
+    "lastname": "Lopes",
+    "othernames": [],
     "birthYear": "1975",
     "deathYear": "",
     "notes": "",
@@ -261,7 +313,9 @@
   },
   {
     "id": "p27",
-    "name": "Patrick Ryckebusch",
+    "firstname": "Patrick",
+    "lastname": "Ryckebusch",
+    "othernames": [],
     "birthYear": "",
     "deathYear": "",
     "notes": "",
@@ -271,7 +325,9 @@
   },
   {
     "id": "p28",
-    "name": "Frédéric Ryckebusch",
+    "firstname": "Frédéric",
+    "lastname": "Ryckebusch",
+    "othernames": [],
     "birthYear": "",
     "deathYear": "",
     "notes": "",
@@ -281,7 +337,9 @@
   },
   {
     "id": "p29",
-    "name": "Séverine Ryckebusch",
+    "firstname": "Séverine",
+    "lastname": "Ryckebusch",
+    "othernames": [],
     "birthYear": "1978",
     "deathYear": "",
     "notes": "",
@@ -291,7 +349,9 @@
   },
   {
     "id": "p30",
-    "name": "Éric Ryckebusch",
+    "firstname": "Éric",
+    "lastname": "Ryckebusch",
+    "othernames": [],
     "birthYear": "",
     "deathYear": "",
     "notes": "",
@@ -301,7 +361,9 @@
   },
   {
     "id": "p31",
-    "name": "Sébastien Ryckebusch",
+    "firstname": "Sébastien",
+    "lastname": "Ryckebusch",
+    "othernames": [],
     "birthYear": "",
     "deathYear": "",
     "notes": "",
@@ -311,7 +373,9 @@
   },
   {
     "id": "p31",
-    "name": "Steeve Ryckebusch",
+    "firstname": "Steeve",
+    "lastname": "Ryckebusch",
+    "othernames": [],
     "birthYear": "1985",
     "deathYear": "",
     "notes": "",
@@ -321,7 +385,9 @@
   },
   {
     "id": "p32",
-    "name": "Giovanni Van Caemerbeke",
+    "firstname": "Giovanni",
+    "lastname": "Van Caemerbeke",
+    "othernames": [],
     "birthYear": "1995",
     "deathYear": "",
     "notes": "",
@@ -329,7 +395,7 @@
     "spouses": [],
     "gender": "male"
   }
-  
-  
-  
+
+
+
 ]

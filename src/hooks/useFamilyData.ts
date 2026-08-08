@@ -11,7 +11,7 @@ function validate(people: Person[]): ValidationIssue[] {
       if (!ids.has(parentId)) {
         issues.push({
           personId: person.id,
-          message: `"${person.name}" (${person.id}) référence un parent inconnu : "${parentId}"`,
+          message: `"${person.firstname} ${person.lastname}" (${person.id}) référence un parent inconnu : "${parentId}"`,
         });
       }
     }
@@ -19,14 +19,14 @@ function validate(people: Person[]): ValidationIssue[] {
       if (!ids.has(spouseId)) {
         issues.push({
           personId: person.id,
-          message: `"${person.name}" (${person.id}) référence un·e conjoint·e inconnu·e : "${spouseId}"`,
+          message: `"${person.firstname} ${person.lastname}" (${person.id}) référence un·e conjoint·e inconnu·e : "${spouseId}"`,
         });
       } else {
         const spouse = people.find((p) => p.id === spouseId);
         if (spouse && !spouse.spouses.includes(person.id)) {
           issues.push({
             personId: person.id,
-            message: `"${person.name}" (${person.id}) est marié·e à "${spouseId}" mais la relation n'est pas réciproque dans family.json`,
+            message: `"${person.firstname} ${person.lastname}" (${person.id}) est marié·e à "${spouseId}" mais la relation n'est pas réciproque dans family.json`,
           });
         }
       }
@@ -34,7 +34,7 @@ function validate(people: Person[]): ValidationIssue[] {
     if (person.parents.length > 2) {
       issues.push({
         personId: person.id,
-        message: `"${person.name}" (${person.id}) a plus de 2 parents déclarés (${person.parents.length})`,
+        message: `"${person.firstname} ${person.lastname}" (${person.id}) a plus de 2 parents déclarés (${person.parents.length})`,
       });
     }
   }

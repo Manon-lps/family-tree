@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import type { Person } from '../types/family';
 import './PersonDetail.css';
+import { initials } from './FamilyNode';
 
 interface Props {
   person: Person | null;
@@ -27,7 +28,7 @@ function RelatedList({
         {people.map((p) => (
           <li key={p.id}>
             <button type="button" onClick={() => onSelect(p.id)}>
-              {p.name}
+              {p.firstname} {p.othernames} {p.lastname}
               {p.birthYear ? ` (${p.birthYear})` : ''}
             </button>
           </li>
@@ -50,7 +51,7 @@ export default function PersonDetail({ person, people, byId, onSelect, onClose }
         (p) => p.id !== person.id && p.parents.length > 0 && p.parents.some((id) => person.parents.includes(id)),
       )
     : [];
-  
+
   return (
     <AnimatePresence>
       {person && (
@@ -71,16 +72,12 @@ export default function PersonDetail({ person, people, byId, onSelect, onClose }
                 <img src={person.photo} alt="" />
               ) : (
                 <span>
-                  {person.name
-                    .split(/\s+/)
-                    .slice(0, 2)
-                    .map((w) => w[0]?.toUpperCase())
-                    .join('')}
+                  {initials([person.firstname, person.lastname])}
                 </span>
               )}
             </span>
             <div>
-              <h2>{person.name}</h2>
+              <h2>{person.firstname} {person.othernames.join(' ')} {person.lastname}</h2>
               {(person.birthYear || person.deathYear) && (
                 <p className="person-detail__years">
                   {person.birthYear || '?'} – {person.deathYear || 'présent'}

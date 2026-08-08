@@ -37,7 +37,7 @@ export default function SearchBar({ people, onSelect }: Props) {
           {results.map(({ item }) => (
             <li key={item.id}>
               <button type="button" onClick={() => handleSelect(item)}>
-                <span>{item.name}</span>
+                <span>{item.firstname} {item.lastname}</span>
                 {item.birthYear && <span className="search-bar__year">{item.birthYear}</span>}
               </button>
             </li>

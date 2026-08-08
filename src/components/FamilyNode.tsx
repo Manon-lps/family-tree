@@ -13,13 +13,9 @@ interface Props {
   onSelect: (id: string) => void;
 }
 
-function initials(name: string): string {
-  return name
-    .split(/\s+/)
-    .filter(Boolean)
-    .slice(0, 2)
-    .map((part) => part[0]?.toUpperCase())
-    .join('');
+export function initials(names: string[]): string {
+  const firstLetters = names.map(name => name.charAt(0));
+  return firstLetters.join('')
 }
 
 function lifespan(person: Person): string {
@@ -56,11 +52,11 @@ export default function FamilyNode({ id, x, y, person, isSelected, isFocused, on
         {person.photo ? (
           <img src={person.photo} alt="" />
         ) : (
-          <span className="family-node__initials">{initials(person.name)}</span>
+          <span className="family-node__initials">{initials([person.firstname, person.lastname])}</span>
         )}
       </span>
       <span className="family-node__info">
-        <span className="family-node__name">{person.name}</span>
+        <span className="family-node__name">{person.firstname} {person.lastname}</span>
         <span className="family-node__years">{lifespan(person)}</span>
       </span>
     </motion.button>

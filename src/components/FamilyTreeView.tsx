@@ -34,7 +34,7 @@ export default function FamilyTreeView({ people, byId, focusId, selectedId, onSe
       minScale={0.1}
       maxScale={2.5}
       centerOnInit
-      wheel={{ step: 0.15 }}
+      wheel={{ step: 0.005 }}
       doubleClick={{ disabled: true }}
     >
       <TransformComponent wrapperClass="tree-viewport" contentClass="tree-content">
