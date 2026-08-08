@@ -23,8 +23,12 @@ function initials(name: string): string {
 }
 
 function lifespan(person: Person): string {
+  let birth_title = ""
+  if (person.gender == 'male') {
+    birth_title = 'né'
+  } else { birth_title = 'née'}
   if (person.birthYear && person.deathYear) return `${person.birthYear} – ${person.deathYear}`;
-  if (person.birthYear) return `né·e en ${person.birthYear}`;
+  if (person.birthYear) return `${birth_title} en ${person.birthYear}`;
   if (person.deathYear) return `décédé·e en ${person.deathYear}`;
   return '';
 }

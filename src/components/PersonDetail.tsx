@@ -40,13 +40,17 @@ function RelatedList({
 export default function PersonDetail({ person, people, byId, onSelect, onClose }: Props) {
   const parents = person ? person.parents.map((id) => byId.get(id)).filter((p): p is Person => !!p) : [];
   const spouses = person ? person.spouses.map((id) => byId.get(id)).filter((p): p is Person => !!p) : [];
+  let spouses_title = ""
+  if (spouses[0]?.gender == "male") {
+    spouses_title = "Conjoint"
+  } else { spouses_title = "Conjointe" };
   const children = person ? people.filter((p) => p.parents.includes(person.id)) : [];
   const siblings = person
     ? people.filter(
         (p) => p.id !== person.id && p.parents.length > 0 && p.parents.some((id) => person.parents.includes(id)),
       )
     : [];
-
+  
   return (
     <AnimatePresence>
       {person && (
@@ -88,7 +92,7 @@ export default function PersonDetail({ person, people, byId, onSelect, onClose }
           {person.notes && <p className="person-detail__notes">{person.notes}</p>}
 
           <RelatedList title="Parents" people={parents} onSelect={onSelect} />
-          <RelatedList title="Conjoint·e·s" people={spouses} onSelect={onSelect} />
+          <RelatedList title={spouses_title} people={spouses} onSelect={onSelect} />
           <RelatedList title="Enfants" people={children} onSelect={onSelect} />
           <RelatedList title="Frères et sœurs" people={siblings} onSelect={onSelect} />
         </motion.aside>
