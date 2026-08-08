@@ -12,7 +12,12 @@ export default function SearchBar({ people, onSelect }: Props) {
   const [query, setQuery] = useState('');
 
   const fuse = useMemo(
-    () => new Fuse(people, { keys: ['name'], threshold: 0.35, ignoreLocation: true }),
+    () =>
+      new Fuse(people, {
+        keys: ['firstname', 'lastname', 'othernames', 'alias'],
+        threshold: 0.35,
+        ignoreLocation: true,
+      }),
     [people],
   );
 
@@ -37,7 +42,7 @@ export default function SearchBar({ people, onSelect }: Props) {
           {results.map(({ item }) => (
             <li key={item.id}>
               <button type="button" onClick={() => handleSelect(item)}>
-                <span>{item.firstname} {item.lastname}</span>
+                <span>{item.firstname}{item.alias ? ` « ${item.alias} »` : ''} {item.lastname}</span>
                 {item.birthYear && <span className="search-bar__year">{item.birthYear}</span>}
               </button>
             </li>

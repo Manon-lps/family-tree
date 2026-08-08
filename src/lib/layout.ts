@@ -1,5 +1,5 @@
-export const CARD_WIDTH = 200;
-export const CARD_HEIGHT = 90;
+export const CARD_WIDTH = 220;
+export const CARD_HEIGHT = 104;
 
 // dagre layout tuning — values chosen to roughly match the previous visual
 // spacing, adjust to taste.

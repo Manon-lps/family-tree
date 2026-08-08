@@ -56,7 +56,9 @@ export default function FamilyNode({ id, x, y, person, isSelected, isFocused, on
         )}
       </span>
       <span className="family-node__info">
-        <span className="family-node__name">{person.firstname} {person.lastname}</span>
+        <span className="family-node__name">
+          {person.firstname}{person.alias ? ` « ${person.alias} »` : ''} {person.lastname}
+        </span>
         <span className="family-node__years">{lifespan(person)}</span>
       </span>
     </motion.button>

@@ -9,7 +9,10 @@ Toutes les données sont dans **`src/data/family.json`**. C'est une liste de per
 ```json
 {
   "id": "p12",
-  "name": "Prénom Nom",
+  "firstname": "Prénom",
+  "lastname": "Nom",
+  "othernames": [],
+  "alias": "",
   "birthYear": "1990",
   "deathYear": "",
   "notes": "",
@@ -21,7 +24,9 @@ Toutes les données sont dans **`src/data/family.json`**. C'est une liste de per
 ```
 
 - **`id`** : identifiant unique, à inventer (ex. `p12`). Sert uniquement à faire les liens ci-dessous, n'apparaît jamais à l'écran.
-- **`name`** : nom affiché.
+- **`firstname`** / **`lastname`** : prénom et nom affichés.
+- **`othernames`** : liste de prénoms/noms supplémentaires (deuxièmes prénoms, nom de jeune fille…), affichés dans la fiche détaillée (facultatif, `[]` si aucun).
+- **`alias`** : surnom affiché entre guillemets à côté du prénom, ex. `« Titi »` (facultatif, `""` ou absent si aucun).
 - **`birthYear`** / **`deathYear`** : années en texte, ou `""` si inconnue/vivante.
 - **`notes`** : texte libre, affiché dans la fiche détaillée (facultatif).
 - **`parents`** : liste des `id` des parents (0, 1 ou 2).

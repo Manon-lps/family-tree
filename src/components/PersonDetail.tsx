@@ -77,7 +77,16 @@ export default function PersonDetail({ person, people, byId, onSelect, onClose }
               )}
             </span>
             <div>
-              <h2>{person.firstname} {person.othernames.join(' ')} {person.lastname}</h2>
+              <h2>
+                {[
+                  person.firstname,
+                  person.alias && `« ${person.alias} »`,
+                  ...person.othernames,
+                  person.lastname,
+                ]
+                  .filter(Boolean)
+                  .join(' ')}
+              </h2>
               {(person.birthYear || person.deathYear) && (
                 <p className="person-detail__years">
                   {person.birthYear || '?'} – {person.deathYear || 'présent'}

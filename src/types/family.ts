@@ -5,6 +5,7 @@ export interface Person {
   firstname: string;
   lastname: string;
   othernames: string[];
+  alias?: string;
   birthYear?: string;
   deathYear?: string;
   notes?: string;
